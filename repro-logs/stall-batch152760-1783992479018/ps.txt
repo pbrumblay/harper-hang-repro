@@ -1,2 +1,0 @@
-  PID  PPID  %CPU %MEM STAT  ELAPSED COMMAND
-20973 20971  66.1  1.6 R+   02:15:23 node ./node_modules/.bin/harper run

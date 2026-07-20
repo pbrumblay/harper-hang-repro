@@ -1,5 +1,13 @@
 # Ingest hangs permanently under sustained sequential bulk `upsert` load (RocksDB storage engine)
 
+> **Update 2026-07-20:** reproduced again on `harper@5.1.22`, with significant new diagnostic
+> evidence (proof the write actually commits; a full thread dump showing the entire process
+> idle, including the HTTP worker thread; zero pending libuv requests anywhere) that strongly
+> confirms this is a lost native completion callback. Also confirmed unrelated to and unfixed
+> by [PR #1696](https://github.com/HarperFast/harper/pull/1696), a real but different merged
+> fix in this version range. See **[2026-07-20-reproduction-5.1.22.md](2026-07-20-reproduction-5.1.22.md)**
+> for the full write-up -- don't rely on this README alone for current status.
+
 ## Summary
 
 Under sustained, sequential (not concurrent) bulk `upsert` batches to a single table, a Harper
@@ -11,14 +19,18 @@ way out is killing and restarting the process; the stuck ingest job then wedges 
 ingest lock (application-level, held past its own stated TTL, since it's never released via
 the code path that only runs on success/failure).
 
-Status: **confirmed.** Reproduced independently against a clean `harper@5.1.18` install with
-no application code involved — see "Standalone reproduction" below. Also confirmed unchanged
-between `5.1.15` (original occurrences) and `5.1.18` (no relevant commits to
-`resources/DatabaseTransaction.ts`, no `rocksdb-js` version change).
+Status: **confirmed, and still present as of `5.1.22`.** Reproduced independently against a
+clean `harper@5.1.18` install with no application code involved — see "Standalone
+reproduction" below. Also confirmed unchanged between `5.1.15` (original occurrences) and
+`5.1.18` (no relevant commits to `resources/DatabaseTransaction.ts`, no `rocksdb-js` version
+change). **Reproduced again on `5.1.22`** on 2026-07-20 with substantially stronger diagnostic
+evidence — see [2026-07-20-reproduction-5.1.22.md](2026-07-20-reproduction-5.1.22.md).
 
 ## Environment
 
-- Harper: 5.1.15 (original occurrences) and 5.1.18 (confirmed unchanged in this code path — see below)
+- Harper: 5.1.15 (original occurrences), 5.1.18 (first standalone repro, below), and 5.1.22
+  (second standalone repro — see [2026-07-20-reproduction-5.1.22.md](2026-07-20-reproduction-5.1.22.md);
+  confirmed unchanged in this code path despite 5.1.22 including the unrelated PR #1696 fix)
 - Storage engine: RocksDB (`@harperfast/rocksdb-js` / `@harperfast/rocksdb-js-darwin-arm64` `2.3.0`, matches `package.json`'s `^2.3.0` — verified no version drift)
 - OS: macOS 26.5.1 (Darwin 25.5.0), arm64
 - Node: v24.14.0
@@ -180,7 +192,13 @@ This is the transaction-commit path every `upsert` goes through
 3. Whether `rocksdb-js`'s native N-API completion callback (whatever fires the JS promise
    `commit()` returns) can be dropped/lost under sustained load — e.g. a `uv_async_t` handle
    or `napi_threadsafe_function` reused/closed prematurely, or a completion queued against a
-   thread-pool slot that's already been reclaimed.
+   thread-pool slot that's already been reclaimed. **Strongly confirmed by direct evidence as
+   of the 2026-07-20 5.1.22 reproduction** — see
+   [2026-07-20-reproduction-5.1.22.md](2026-07-20-reproduction-5.1.22.md): the stuck write is
+   proven to have committed in full, and a live full-process thread dump plus a libuv
+   active-handle check show every thread (including the one that should generate the HTTP
+   response) completely idle with zero pending requests anywhere. This was a plausible theory
+   before; it now has hard evidence behind it and should be the primary lead.
 4. A defensive fix on the Harper (JS) side regardless of native root cause: wrap the
    `transaction.commit()` call itself in a bounded timeout that throws a distinguishable error
    (not silently retried as `ERR_BUSY`/`ERR_TRY_AGAIN`, since we don't know it's actually a
@@ -198,3 +216,7 @@ This is the transaction-commit path every `upsert` goes through
 - `repro-logs/progress.log` — batch-by-batch timing log from the run
 - `repro-logs/harper.log` — Harper's own stdout/stderr for the repro instance
 - `repro-logs/stall-*/` — diagnostics captured automatically at the moment of a detected stall, if any
+- **[2026-07-20-reproduction-5.1.22.md](2026-07-20-reproduction-5.1.22.md)** — second
+  reproduction, against `harper@5.1.22`, with significantly stronger diagnostics (proof of
+  commit success, full live thread dump, libuv active-handle check). Read this for the current
+  state of the investigation.

@@ -1,255 +1,255 @@
-Sampling process 20973 for 5 seconds with 1 millisecond of run time between samples
+Sampling process 91881 for 5 seconds with 1 millisecond of run time between samples
 Sampling completed, processing symbols...
-Sample analysis of process 20973 written to file /tmp/node_2026-07-13_192803_IPZp.sample.txt
+Sample analysis of process 91881 written to file /tmp/node_2026-07-20_005337_NEsL.sample.txt
 
-Analysis of sampling node (pid 20973) every 1 millisecond
-Process:         node [20973]
+Analysis of sampling node (pid 91881) every 1 millisecond
+Process:         node [91881]
 Path:            /Users/USER/*/node
-Load Address:    0x102260000
+Load Address:    0x100f28000
 Identifier:      node
 Version:         0
 Code Type:       ARM64
 Platform:        macOS
-Parent Process:  node [20971]
+Parent Process:  node [91874]
 Target Type:     live task
 
-Date/Time:       2026-07-13 19:28:03.314 -0600
-Launch Time:     2026-07-13 17:12:36.163 -0600
+Date/Time:       2026-07-20 00:53:37.939 -0600
+Launch Time:     2026-07-19 23:37:19.164 -0600
 OS Version:      macOS 26.5.1 (25F80)
 Report Version:  7
 Analysis Tool:   /usr/bin/sample
 
-Physical footprint:         1.5G
-Physical footprint (peak):  1.6G
+Physical footprint:         803.6M
+Physical footprint (peak):  1.1G
 Idle exit:                  untracked
 ----
 
 Call graph:
-    3451 Thread_25502912   DispatchQueue_1: com.apple.main-thread  (serial)
-    + 3451 start  (in dyld) + 6992  [0x1817cfe00]
-    +   3451 node::Start(int, char**)  (in node) + 604  [0x10231e468]
-    +     3451 node::NodeMainInstance::Run()  (in node) + 268  [0x1023b8848]
-    +       3451 node::SpinEventLoopInternal(node::Environment*)  (in node) + 248  [0x102265b44]
-    +         3450 uv_run  (in node) + 408  [0x1031bd35c]
-    +         ! 3448 uv__io_poll  (in node) + 784  [0x1031d0eb4]
-    +         ! : 3448 kevent  (in libsystem_kernel.dylib) + 8  [0x181b4ffc4]
-    +         ! 2 uv__io_poll  (in node) + 1512  [0x1031d118c]
-    +         !   2 uv__async_io  (in node) + 304  [0x1031bcdf4]
-    +         !     2 node::worker::MessagePort::OnMessage(node::worker::MessagePort::MessageProcessingMode)  (in node) + 540  [0x1023bc2ec]
-    +         !       2 node::AsyncWrap::MakeCallback(v8::Local<v8::Function>, int, v8::Local<v8::Value>*)  (in node) + 256  [0x102279044]
-    +         !         2 node::InternalMakeCallback(node::Environment*, v8::Local<v8::Object>, v8::Local<v8::Object>, v8::Local<v8::Function>, int, v8::Local<v8::Value>*, node::async_context, v8::Local<v8::Value>)  (in node) + 492  [0x102265348]
-    +         !           2 v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*)  (in node) + 492  [0x10257c428]
-    +         !             2 v8::internal::Execution::Call(v8::internal::Isolate*, v8::internal::DirectHandle<v8::internal::Object>, v8::internal::DirectHandle<v8::internal::Object>, v8::base::Vector<v8::internal::DirectHandle<v8::internal::Object> const>)  (in node) + 120  [0x102707c90]
-    +         !               2 v8::internal::(anonymous namespace)::Invoke(v8::internal::Isolate*, v8::internal::(anonymous namespace)::InvokeParams const&)  (in node) + 1652  [0x10270832c]
-    +         !                 2 Builtins_JSEntry  (in node) + 176  [0x1031de570]
-    +         !                   2 Builtins_JSEntryTrampoline  (in node) + 172  [0x1031de8cc]
-    +         !                     1 ???  (in <unknown binary>)  [0x135f2fa38]
-    +         !                     | 1 Builtins_KeyedLoadIC_PolymorphicName  (in node) + 0  [0x1031e4760]
-    +         !                     1 ???  (in <unknown binary>)  [0x135f2fac0]
-    +         !                       1 Builtins_KeyedStoreIC  (in node) + 992  [0x103238300]
-    +         1 uv_run  (in node) + 300  [0x1031bd2f0]
-    +           1 uv__run_prepare  (in node) + 0  [0x1031c4434]
-    3451 Thread_25502913: DelayedTaskSchedulerWorker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 node::WorkerThreadsTaskRunner::DelayedTaskScheduler::Run()  (in node) + 352  [0x1023f46ec]
-    +       3451 uv_run  (in node) + 408  [0x1031bd35c]
-    +         3451 uv__io_poll  (in node) + 784  [0x1031d0eb4]
-    +           3451 kevent  (in libsystem_kernel.dylib) + 8  [0x181b4ffc4]
-    3451 Thread_25502914: V8Worker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 node::(anonymous namespace)::PlatformWorkerThread(void*)  (in node) + 472  [0x1023f1d90]
-    +       3451 node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop()  (in node) + 64  [0x1023f4910]
-    +         3451 uv_cond_wait  (in node) + 40  [0x1031cbf84]
-    +           3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +             3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502915: V8Worker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 node::(anonymous namespace)::PlatformWorkerThread(void*)  (in node) + 472  [0x1023f1d90]
-    +       3451 node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop()  (in node) + 64  [0x1023f4910]
-    +         3451 uv_cond_wait  (in node) + 40  [0x1031cbf84]
-    +           3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +             3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502916: V8Worker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 node::(anonymous namespace)::PlatformWorkerThread(void*)  (in node) + 472  [0x1023f1d90]
-    +       3451 node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop()  (in node) + 64  [0x1023f4910]
-    +         3451 uv_cond_wait  (in node) + 40  [0x1031cbf84]
-    +           3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +             3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502917: V8Worker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 node::(anonymous namespace)::PlatformWorkerThread(void*)  (in node) + 472  [0x1023f1d90]
-    +       3451 node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop()  (in node) + 64  [0x1023f4910]
-    +         3451 uv_cond_wait  (in node) + 40  [0x1031cbf84]
-    +           3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +             3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502918: SignalInspector
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 node::inspector::(anonymous namespace)::StartIoThreadMain(void*)  (in node) + 56  [0x1024c9c04]
-    +       3451 uv_sem_wait  (in node) + 24  [0x1031cbe00]
-    +         3451 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x181b49bb0]
-    3451 Thread_25502920: libuv-worker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 worker  (in node) + 392  [0x1031b9548]
-    +       3451 uv_cond_wait  (in node) + 40  [0x1031cbf84]
-    +         3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +           3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502921: libuv-worker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 worker  (in node) + 392  [0x1031b9548]
-    +       3451 uv_cond_wait  (in node) + 40  [0x1031cbf84]
-    +         3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +           3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502922: libuv-worker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 worker  (in node) + 392  [0x1031b9548]
-    +       3451 uv_cond_wait  (in node) + 40  [0x1031cbf84]
-    +         3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +           3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502923: libuv-worker
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 worker  (in node) + 392  [0x1031b9548]
-    +       3451 uv_cond_wait  (in node) + 40  [0x1031cbf84]
-    +         3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +           3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502924
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x12713fbc4]
-    +       3451 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x12713de88]
-    +         3451 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x12713da98]
-    +           3451 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
-    +             3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +               3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502925
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x12713fbc4]
-    +       3451 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x12713de88]
-    +         3451 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x12713da98]
-    +           3451 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
-    +             3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +               3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502926
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x12713fbc4]
-    +       3451 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x12713de88]
-    +         3451 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x12713da98]
-    +           3451 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
-    +             3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +               3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502927
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x12713fbc4]
-    +       3451 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x12713de88]
-    +         3451 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x12713da98]
-    +           3451 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
-    +             3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +               3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502928
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x12713fbc4]
-    +       3451 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x12713de88]
-    +         3451 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x12713da98]
-    +           3451 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
-    +             3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +               3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25502929
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x12713fbc4]
-    +       3451 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x12713de88]
-    +         3451 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x12713da98]
-    +           3451 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
-    +             3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +               3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25504160
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (rocksdb::Timer::*)(), rocksdb::Timer*>>(void*)  (in rocksdb-js.node) + 72  [0x126ea14dc]
-    +       3451 rocksdb::Timer::Run()  (in rocksdb-js.node) + 160  [0x126ea0fc8]
-    +         3451 rocksdb::InstrumentedCondVar::TimedWait(unsigned long long)  (in rocksdb-js.node) + 212  [0x126fba528]
-    +           3451 rocksdb::port::CondVar::TimedWait(unsigned long long)  (in rocksdb-js.node) + 72  [0x1271dac10]
-    +             3451 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-    +               3451 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
-    3451 Thread_25504164: InspectorIo
-    + 3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-    +   3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-    +     3451 node::inspector::InspectorIo::ThreadMain()  (in node) + 1480  [0x1024cdda0]
-    +       3451 uv_run  (in node) + 408  [0x1031bd35c]
-    +         3451 uv__io_poll  (in node) + 784  [0x1031d0eb4]
-    +           3451 kevent  (in libsystem_kernel.dylib) + 8  [0x181b4ffc4]
-    3451 Thread_25504165
-    + 3451 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x181b88c10]
-    +   3451 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x181b89f0c]
-    +     3451 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x181b4b9f0]
-    3451 Thread_25504166: http
-      3451 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
-        3451 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
-          3451 node::worker::Worker::StartThread(v8::FunctionCallbackInfo<v8::Value> const&)::$_0::__invoke(void*)  (in node) + 80  [0x102478588]
-            3451 node::worker::Worker::Run()  (in node) + 2304  [0x102473cec]
-              3451 node::SpinEventLoopInternal(node::Environment*)  (in node) + 248  [0x102265b44]
-                3448 uv_run  (in node) + 408  [0x1031bd35c]
-                ! 3448 uv__io_poll  (in node) + 784  [0x1031d0eb4]
-                !   3448 kevent  (in libsystem_kernel.dylib) + 8  [0x181b4ffc4]
-                2 uv_run  (in node) + 1304  [0x1031bd6dc]
-                ! 2 uv__run_timers  (in node) + 116  [0x1031b9c9c]
-                !   2 node::Environment::RunTimers(uv_timer_s*)  (in node) + 536  [0x1022f16ac]
-                !     2 v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*)  (in node) + 492  [0x10257c428]
-                !       2 v8::internal::Execution::Call(v8::internal::Isolate*, v8::internal::DirectHandle<v8::internal::Object>, v8::internal::DirectHandle<v8::internal::Object>, v8::base::Vector<v8::internal::DirectHandle<v8::internal::Object> const>)  (in node) + 120  [0x102707c90]
-                !         2 v8::internal::(anonymous namespace)::Invoke(v8::internal::Isolate*, v8::internal::(anonymous namespace)::InvokeParams const&)  (in node) + 1652  [0x10270832c]
-                !           2 Builtins_JSEntry  (in node) + 176  [0x1031de570]
-                !             1 ???  (in <unknown binary>)  [0x146034b20]
-                !             1 Builtins_JSEntryTrampoline  (in node) + 172  [0x1031de8cc]
-                !               1 ???  (in <unknown binary>)  [0x146034c40]
-                !                 1 ???  (in <unknown binary>)  [0x14602063c]
-                !                   1 ???  (in <unknown binary>)  [0x14605a7b8]
-                !                     1 ???  (in <unknown binary>)  [0x14605a7b8]
-                !                       1 Builtins_LoadGlobalIC  (in node) + 1556  [0x10323c7d4]
-                1 uv_run  (in node) + 1256  [0x1031bd6ac]
-                  1 uv__run_check  (in node) + 136  [0x1031c468c]
-                    1 node::Environment::CheckImmediate(uv_check_s*)  (in node) + 288  [0x1022efb8c]
-                      1 v8::Context::Enter()  (in node) + 192  [0x10256587c]
+    3533 Thread_30059142   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 3533 start  (in dyld) + 6992  [0x1817cfe00]
+    +   3533 node::Start(int, char**)  (in node) + 604  [0x100fe6468]
+    +     3533 node::NodeMainInstance::Run()  (in node) + 268  [0x101080848]
+    +       3533 node::SpinEventLoopInternal(node::Environment*)  (in node) + 248  [0x100f2db44]
+    +         3531 uv_run  (in node) + 408  [0x101e8535c]
+    +         ! 3530 uv__io_poll  (in node) + 784  [0x101e98eb4]
+    +         ! : 3530 kevent  (in libsystem_kernel.dylib) + 8  [0x181b4ffc4]
+    +         ! 1 uv__io_poll  (in node) + 1512  [0x101e9918c]
+    +         !   1 uv__async_io  (in node) + 304  [0x101e84df4]
+    +         !     1 node::worker::MessagePort::OnMessage(node::worker::MessagePort::MessageProcessingMode)  (in node) + 416  [0x101084270]
+    +         !       1 node::worker::MessagePort::ReceiveMessage(v8::Local<v8::Context>, node::worker::MessagePort::MessageProcessingMode, v8::Local<v8::Value>*)  (in node) + 428  [0x10108402c]
+    +         !         1 node::worker::Message::Deserialize(node::Environment*, v8::Local<v8::Context>, v8::Local<v8::Value>*)  (in node) + 1312  [0x1010810e0]
+    +         !           1 v8::ValueDeserializer::ReadValue(v8::Local<v8::Context>)  (in node) + 252  [0x101239a4c]
+    +         !             1 v8::internal::ValueDeserializer::ReadObjectWrapper()  (in node) + 36  [0x1018099f8]
+    +         !               1 v8::internal::ValueDeserializer::ReadObject()  (in node) + 64  [0x101809ad0]
+    +         !                 1 v8::internal::ValueDeserializer::ReadObjectInternal()  (in node) + 884  [0x101809f24]
+    +         !                   1 v8::internal::ValueDeserializer::ReadJSObject()  (in node) + 272  [0x10180afb4]
+    +         !                     1 v8::internal::ValueDeserializer::ReadJSObjectProperties(v8::internal::DirectHandle<v8::internal::JSObject>, v8::internal::SerializationTag, bool)  (in node) + 1588  [0x10180e600]
+    +         1 uv_run  (in node) + 1256  [0x101e856ac]
+    +         ! 1 uv__run_check  (in node) + 136  [0x101e8c68c]
+    +         !   1 node::Environment::CheckImmediate(uv_check_s*)  (in node) + 300  [0x100fb7b98]
+    +         !     1 node::Environment::RunAndClearNativeImmediates(bool)  (in node) + 0  [0x100fb8524]
+    +         1 uv_run  (in node) + 1304  [0x101e856dc]
+    +           1 uv__run_timers  (in node) + 116  [0x101e81c9c]
+    +             1 node::Environment::RunTimers(uv_timer_s*)  (in node) + 740  [0x100fb9778]
+    +               1 node::InternalCallbackScope::~InternalCallbackScope()  (in node) + 20  [0x100f2cae8]
+    +                 1 node::InternalCallbackScope::Close()  (in node) + 148  [0x100f2cf78]
+    +                   1 node::AsyncHooks::pop_async_context(double)  (in node) + 416  [0x100f6f9f8]
+    +                     1 v8::Object::Set(v8::Local<v8::Context>, v8::Local<v8::Value>, v8::Local<v8::Value>)  (in node) + 236  [0x10123e0d4]
+    +                       1 v8::internal::Runtime::SetObjectProperty(v8::internal::Isolate*, v8::internal::DirectHandle<v8::internal::Union<v8::internal::Smi, v8::internal::HeapNumber, v8::internal::BigInt, v8::internal::String, v8::internal::Symbol, v8::internal::Boolean, v8::internal::Null, v8::internal::Undefined, v8::internal::JSReceiver>>, v8::internal::DirectHandle<v8::internal::Object>, v8::internal::DirectHandle<v8::internal::Object>, v8::internal::MaybeDirectHandle<v8::internal::Union<v8::internal::Smi, v8::internal::HeapNumber, v8::internal::BigInt, v8::internal::String, v8::internal::Symbol, v8::internal::Boolean, v8::internal::Null, v8::internal::Undefined, v8::internal::JSReceiver>>, v8::internal::StoreOrigin, v8::Maybe<v8::internal::ShouldThrow>)  (in node) + 300  [0x1018f50dc]
+    +                         1 v8::internal::LookupIterator::LookupIterator(v8::internal::Isolate*, v8::internal::DirectHandle<v8::internal::Union<v8::internal::Smi, v8::internal::HeapNumber, v8::internal::BigInt, v8::internal::String, v8::internal::Symbol, v8::internal::Boolean, v8::internal::Null, v8::internal::Undefined, v8::internal::JSReceiver>>, v8::internal::DirectHandle<v8::internal::Name>, unsigned long, v8::internal::DirectHandle<v8::internal::Union<v8::internal::Smi, v8::internal::HeapNumber, v8::internal::BigInt, v8::internal::String, v8::internal::Symbol, v8::internal::Boolean, v8::internal::Null, v8::internal::Undefined, v8::internal::JSReceiver>>, v8::internal::LookupIterator::Configuration)  (in node) + 376  [0x10122bd14]
+    +                           1 v8::internal::LookupIterator::Start<false>()  (in node) + 172  [0x101788ff8]
+    +                             1 v8::internal::LookupIterator::LookupInRegularHolder<false>(v8::internal::Tagged<v8::internal::Map>, v8::internal::Tagged<v8::internal::JSReceiver>)  (in node) + 740  [0x10178bc08]
+    3533 Thread_30059143: DelayedTaskSchedulerWorker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 node::WorkerThreadsTaskRunner::DelayedTaskScheduler::Run()  (in node) + 352  [0x1010bc6ec]
+    +       3533 uv_run  (in node) + 408  [0x101e8535c]
+    +         3533 uv__io_poll  (in node) + 784  [0x101e98eb4]
+    +           3533 kevent  (in libsystem_kernel.dylib) + 8  [0x181b4ffc4]
+    3533 Thread_30059144: V8Worker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 node::(anonymous namespace)::PlatformWorkerThread(void*)  (in node) + 472  [0x1010b9d90]
+    +       3533 node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop()  (in node) + 64  [0x1010bc910]
+    +         3533 uv_cond_wait  (in node) + 40  [0x101e93f84]
+    +           3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +             3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059145: V8Worker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 node::(anonymous namespace)::PlatformWorkerThread(void*)  (in node) + 472  [0x1010b9d90]
+    +       3533 node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop()  (in node) + 64  [0x1010bc910]
+    +         3533 uv_cond_wait  (in node) + 40  [0x101e93f84]
+    +           3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +             3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059146: V8Worker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 node::(anonymous namespace)::PlatformWorkerThread(void*)  (in node) + 472  [0x1010b9d90]
+    +       3533 node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop()  (in node) + 64  [0x1010bc910]
+    +         3533 uv_cond_wait  (in node) + 40  [0x101e93f84]
+    +           3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +             3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059147: V8Worker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 node::(anonymous namespace)::PlatformWorkerThread(void*)  (in node) + 472  [0x1010b9d90]
+    +       3533 node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop()  (in node) + 64  [0x1010bc910]
+    +         3533 uv_cond_wait  (in node) + 40  [0x101e93f84]
+    +           3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +             3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059148: SignalInspector
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 node::inspector::(anonymous namespace)::StartIoThreadMain(void*)  (in node) + 56  [0x101191c04]
+    +       3533 uv_sem_wait  (in node) + 24  [0x101e93e00]
+    +         3533 semaphore_wait_trap  (in libsystem_kernel.dylib) + 8  [0x181b49bb0]
+    3533 Thread_30059152: libuv-worker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 worker  (in node) + 392  [0x101e81548]
+    +       3533 uv_cond_wait  (in node) + 40  [0x101e93f84]
+    +         3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +           3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059153: libuv-worker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 worker  (in node) + 392  [0x101e81548]
+    +       3533 uv_cond_wait  (in node) + 40  [0x101e93f84]
+    +         3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +           3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059154: libuv-worker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 worker  (in node) + 392  [0x101e81548]
+    +       3533 uv_cond_wait  (in node) + 40  [0x101e93f84]
+    +         3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +           3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059155: libuv-worker
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 worker  (in node) + 392  [0x101e81548]
+    +       3533 uv_cond_wait  (in node) + 40  [0x101e93f84]
+    +         3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +           3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059156
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x135e1fbc4]
+    +       3533 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x135e1de88]
+    +         3533 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x135e1da98]
+    +           3533 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
+    +             3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +               3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059157
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x135e1fbc4]
+    +       3533 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x135e1de88]
+    +         3533 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x135e1da98]
+    +           3533 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
+    +             3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +               3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059158
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x135e1fbc4]
+    +       3533 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x135e1de88]
+    +         3533 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x135e1da98]
+    +           3533 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
+    +             3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +               3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059159
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x135e1fbc4]
+    +       3533 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x135e1de88]
+    +         3533 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x135e1da98]
+    +           3533 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
+    +             3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +               3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059160
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x135e1fbc4]
+    +       3533 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x135e1de88]
+    +         3533 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x135e1da98]
+    +           3533 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
+    +             3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +               3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30059161
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x135e1fbc4]
+    +       3533 rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x135e1de88]
+    +         3533 rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x135e1da98]
+    +           3533 std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
+    +             3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +               3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30060392
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (rocksdb::Timer::*)(), rocksdb::Timer*>>(void*)  (in rocksdb-js.node) + 72  [0x135b814dc]
+    +       3533 rocksdb::Timer::Run()  (in rocksdb-js.node) + 160  [0x135b80fc8]
+    +         3533 rocksdb::InstrumentedCondVar::TimedWait(unsigned long long)  (in rocksdb-js.node) + 212  [0x135c9a528]
+    +           3533 rocksdb::port::CondVar::TimedWait(unsigned long long)  (in rocksdb-js.node) + 72  [0x135ebac10]
+    +             3533 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
+    +               3533 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x181b4d50c]
+    3533 Thread_30060395: InspectorIo
+    + 3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+    +   3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+    +     3533 node::inspector::InspectorIo::ThreadMain()  (in node) + 1480  [0x101195da0]
+    +       3533 uv_run  (in node) + 408  [0x101e8535c]
+    +         3533 uv__io_poll  (in node) + 784  [0x101e98eb4]
+    +           3533 kevent  (in libsystem_kernel.dylib) + 8  [0x181b4ffc4]
+    3533 Thread_30060398
+    + 3533 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x181b88c10]
+    +   3533 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x181b89f0c]
+    +     3533 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x181b4b9f0]
+    3533 Thread_30060399: http
+      3533 thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
+        3533 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
+          3533 node::worker::Worker::StartThread(v8::FunctionCallbackInfo<v8::Value> const&)::$_0::__invoke(void*)  (in node) + 80  [0x101140588]
+            3533 node::worker::Worker::Run()  (in node) + 2304  [0x10113bcec]
+              3533 node::SpinEventLoopInternal(node::Environment*)  (in node) + 248  [0x100f2db44]
+                3532 uv_run  (in node) + 408  [0x101e8535c]
+                ! 3532 uv__io_poll  (in node) + 784  [0x101e98eb4]
+                !   3532 kevent  (in libsystem_kernel.dylib) + 8  [0x181b4ffc4]
+                1 uv_run  (in node) + 1256  [0x101e856ac]
+                  1 uv__run_check  (in node) + 136  [0x101e8c68c]
+                    1 node::Environment::CheckImmediate(uv_check_s*)  (in node) + 300  [0x100fb7b98]
+                      1 node::Environment::RunAndClearNativeImmediates(bool)  (in node) + 608  [0x100fb8784]
+                        1 node::InternalCallbackScope::~InternalCallbackScope()  (in node) + 20  [0x100f2cae8]
+                          1 node::InternalCallbackScope::Close()  (in node) + 148  [0x100f2cf78]
+                            1 node::AsyncHooks::pop_async_context(double)  (in node) + 200  [0x100f6f920]
+                              1 v8::Array::Length() const  (in node) + 12  [0x10124d350]
 
 Total number in stack (recursive counted multiple, when >=5):
         19       _pthread_start  (in libsystem_pthread.dylib) + 136  [0x181b8dc58]
         19       thread_start  (in libsystem_pthread.dylib) + 8  [0x181b88c1c]
         15       __psynch_cvwait  (in libsystem_kernel.dylib) + 0  [0x181b4d504]
         15       _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x181b8e128]
-        8       uv_cond_wait  (in node) + 40  [0x1031cbf84]
-        6       rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x12713da98]
-        6       rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x12713de88]
-        6       std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x12713fbc4]
+        8       uv_cond_wait  (in node) + 40  [0x101e93f84]
+        6       rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long)  (in rocksdb-js.node) + 164  [0x135e1da98]
+        6       rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*)  (in rocksdb-js.node) + 116  [0x135e1de88]
+        6       std::__thread_proxy[abi:ne190102]<std::tuple<std::unique_ptr<std::__thread_struct>, void (*)(void*), rocksdb::BGThreadMetadata*>>(void*)  (in rocksdb-js.node) + 52  [0x135e1fbc4]
         6       std::condition_variable::wait(std::unique_lock<std::mutex>&)  (in libc++.1.dylib) + 32  [0x181aa3858]
 
 Sort by top of stack, same collapsed (when >= 5):
-        __psynch_cvwait  (in libsystem_kernel.dylib)        51765
-        kevent  (in libsystem_kernel.dylib)        13798
-        __workq_kernreturn  (in libsystem_kernel.dylib)        3451
-        semaphore_wait_trap  (in libsystem_kernel.dylib)        3451
+        __psynch_cvwait  (in libsystem_kernel.dylib)        52995
+        kevent  (in libsystem_kernel.dylib)        14128
+        __workq_kernreturn  (in libsystem_kernel.dylib)        3533
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        3533
 
 Binary Images:
-       0x102260000 -        0x10771d677 +node (0) <DE79CD62-D9E0-3B99-AF80-C0F3C672231B> /Users/*/node
-       0x1096d4000 -        0x1096d84c3 +segfault-handler.node (0) <B2F1E994-4917-33BF-8AA1-792774375628> /Users/*/segfault-handler.node
-       0x1098c4000 -        0x1098cfffb +argon2.armv8.glibc.node (0) <601EAE34-367A-3E95-A2CE-CE0992A31F20> /Users/*/argon2.armv8.glibc.node
-       0x1098dc000 -        0x1098dffff +node.napi.glibc.node (0) <4E013115-3BB1-3EEF-8278-82CF19167637> /Users/*/node.napi.glibc.node
-       0x1098ec000 -        0x1098ece07 +bufferutil.node (0) <0FAB2B15-C0AF-31FF-B38C-454873A4AA6A> /Users/*/bufferutil.node
-       0x125fb0000 -        0x125fb3fff +node.abi137.node (0) <203150C3-1B51-3229-AFBF-926A6DF5733B> /Users/*/node.abi137.node
-       0x126108000 -        0x1261bbffb +node.napi.node (0) <C9E2F25E-9304-32DD-97CA-5BBDDD4F53A9> /Users/*/node.napi.node
-       0x126c74000 -        0x1272b105f +rocksdb-js.node (0) <9A1384FF-6349-3D17-9BC1-5CCC21C0B12F> /Users/*/rocksdb-js.node
+       0x100f28000 -        0x1063e5677 +node (0) <DE79CD62-D9E0-3B99-AF80-C0F3C672231B> /Users/*/node
+       0x10821c000 -        0x1082204c3 +segfault-handler.node (0) <8331CBFD-8A2B-34A8-9DD0-EAF2B988B2D1> /Users/*/segfault-handler.node
+       0x108234000 -        0x10823fffb +argon2.armv8.glibc.node (0) <601EAE34-367A-3E95-A2CE-CE0992A31F20> /Users/*/argon2.armv8.glibc.node
+       0x10824c000 -        0x10824ffff +node.napi.glibc.node (0) <4E013115-3BB1-3EEF-8278-82CF19167637> /Users/*/node.napi.glibc.node
+       0x10825c000 -        0x10825ffff +node.napi.node (0) <3C7F0EE3-CC85-38EB-B8FE-05D0535263A5> /Users/*/node.napi.node
+       0x10826c000 -        0x10826ce07 +bufferutil.node (0) <0FAB2B15-C0AF-31FF-B38C-454873A4AA6A> /Users/*/bufferutil.node
+       0x134de8000 -        0x134e9bffb +node.napi.node (0) <C9E2F25E-9304-32DD-97CA-5BBDDD4F53A9> /Users/*/node.napi.node
+       0x135954000 -        0x135f9105f +rocksdb-js.node (0) <9A1384FF-6349-3D17-9BC1-5CCC21C0B12F> /Users/*/rocksdb-js.node
        0x181728000 -        0x18177ab4b  libobjc.A.dylib (951.7) <FF1D8AE4-ABEF-35F1-A30A-1183B9CB414F> /usr/lib/libobjc.A.dylib
        0x18177b000 -        0x1817afd07  libdyld.dylib (1378) <B147D877-D0C2-388F-B38D-D3132E39905F> /usr/lib/system/libdyld.dylib
        0x1817b0000 -        0x181856217  dyld (1.0.0 - 1378) <A237EF81-B68B-37BA-A165-92C965529534> /usr/lib/dyld

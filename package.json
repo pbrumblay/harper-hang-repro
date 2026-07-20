@@ -3,6 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "dependencies": {
-    "harper": "^5.1.19"
+    "harper": "5.1.22"
   }
 }

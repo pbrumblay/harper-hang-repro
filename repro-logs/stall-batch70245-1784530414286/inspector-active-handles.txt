@@ -1,0 +1,42 @@
+Captured by attaching the Node inspector (kill -SIGUSR1 91881) and evaluating, over the CDP
+Runtime.evaluate protocol, on both the main thread's session and the "http" worker thread's
+session (discovered via NodeWorker.enable -> NodeWorker.attachedToWorker):
+
+  JSON.stringify({
+    activeHandles: process._getActiveHandles().map(h => h.constructor?.name || typeof h),
+    activeRequests: process._getActiveRequests().map(h => h.constructor?.name || typeof h),
+    activeHandleCount: process._getActiveHandles().length,
+    activeRequestCount: process._getActiveRequests().length,
+  })
+
+Main thread result:
+  {"activeHandles":["Socket","Socket","Server","Server","MessagePort"],
+   "activeRequests":[],
+   "activeHandleCount":5,
+   "activeRequestCount":0}
+
+"http" worker thread result (same query, same result):
+  {"activeHandles":["Socket","Socket","Server","Server","MessagePort"],
+   "activeRequests":[],
+   "activeHandleCount":5,
+   "activeRequestCount":0}
+
+Interpretation:
+- The 5 active handles are the normal, expected long-lived objects for a running HTTP
+  server: two listening Servers, two open Sockets (client keep-alive connections), and the
+  MessagePort connecting the "http" worker to the main thread. Nothing unusual.
+- activeRequestCount is ZERO on both threads. process._getActiveRequests() tracks pending
+  libuv-level write/connect/shutdown requests -- i.e. async operations that have been
+  dispatched but not yet completed. A value of 0 means libuv itself has no record of any
+  in-flight operation, on either thread, at the time of capture (well over an hour after the
+  stall began).
+
+This does not contradict "there is a suspended JS `await` somewhere that will never resolve"
+-- a suspended async function awaiting a promise is invisible to _getActiveHandles() /
+_getActiveRequests(), since those enumerate libuv C-level handle/request structs, not V8-level
+suspended coroutines. The absence of any active request is exactly what you'd expect if the
+native completion signal for that specific operation was dropped *after* libuv's own
+bookkeeping for it was already cleaned up (or was never separately tracked once the RocksDB
+async work was dispatched) -- i.e. the native async work item itself is gone from every layer
+we can inspect, while the JS-level promise chain awaiting its result is still parked,
+unreachable, and permanently unresolved.

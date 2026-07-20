@@ -1,0 +1,130 @@
+Captured via: lldb -p 91881 -o "thread backtrace all" -o "detach" -o "quit"
+At time of capture, stalled_for_ms=871206 (~14.5 min since detection; actual stall onset was
+~06:39:03Z, batch 70245, roughly an hour before this capture).
+
+(lldb) process attach --pid 91881
+Process 91881 stopped
+* thread #1, name = 'MainThread', queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+    frame #0: 0x0000000181b4ffc4 libsystem_kernel.dylib`kevent + 8
+Target 0: (node) stopped.
+Executable binary set to "/Users/peter/.nvm/versions/node/v24.14.0/bin/node".
+Architecture set to: arm64-apple-macosx-.
+
+(lldb) thread backtrace all
+
+* thread #1, name = 'MainThread', queue = 'com.apple.main-thread', stop reason = signal SIGSTOP
+  * frame #0: 0x0000000181b4ffc4 libsystem_kernel.dylib`kevent + 8
+    frame #1: 0x0000000101e98eb4 node`uv__io_poll + 784
+    frame #2: 0x0000000101e8535c node`uv_run + 408
+    frame #3: 0x0000000100f2db44 node`node::SpinEventLoopInternal(node::Environment*) + 248
+    frame #4: 0x0000000101080848 node`node::NodeMainInstance::Run() + 268
+    frame #5: 0x0000000100fe6468 node`node::Start(int, char**) + 604
+    frame #6: 0x00000001817cfe00 dyld`start + 6992
+  -- IDLE: event loop has nothing queued.
+
+  thread #2, name = 'DelayedTaskSchedulerWorker'
+    frame #0: 0x0000000181b4ffc4 libsystem_kernel.dylib`kevent + 8
+    frame #1: 0x0000000101e98eb4 node`uv__io_poll + 784
+    frame #2: 0x0000000101e8535c node`uv_run + 408
+    frame #3: 0x00000001010bc6ec node`node::WorkerThreadsTaskRunner::DelayedTaskScheduler::Run() + 352
+    frame #4: 0x0000000181b8dc58 libsystem_pthread.dylib`_pthread_start + 136
+  -- IDLE.
+
+  thread #3, name = 'V8Worker'
+    frame #0: 0x0000000181b4d50c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x0000000181b8e128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x0000000101e93f84 node`uv_cond_wait + 40
+    frame #3: 0x00000001010bc910 node`node::TaskQueue<node::TaskQueueEntry>::Locked::BlockingPop() + 64
+    frame #4: 0x00000001010b9d90 node`node::(anonymous namespace)::PlatformWorkerThread(void*) + 472
+    frame #5: 0x0000000181b8dc58 libsystem_pthread.dylib`_pthread_start + 136
+  -- IDLE, waiting on empty V8 platform task queue.
+
+  thread #4, name = 'V8Worker'  -- identical to #3, IDLE.
+  thread #5, name = 'V8Worker'  -- identical to #3, IDLE.
+  thread #6, name = 'V8Worker'  -- identical to #3, IDLE.
+
+  thread #7, name = 'SignalInspector'
+    frame #0: 0x0000000181b49bb0 libsystem_kernel.dylib`semaphore_wait_trap + 8
+    frame #1: 0x0000000101e93e00 node`uv_sem_wait + 24
+    frame #2: 0x0000000101191c04 node`node::inspector::(anonymous namespace)::StartIoThreadMain(void*) + 56
+    frame #3: 0x0000000181b8dc58 libsystem_pthread.dylib`_pthread_start + 136
+  -- IDLE (waiting for SIGUSR1 to start the inspector; normal Node behavior).
+
+  thread #8, name = 'libuv-worker'
+    frame #0: 0x0000000181b4d50c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x0000000181b8e128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x0000000101e93f84 node`uv_cond_wait + 40
+    frame #3: 0x0000000101e81548 node`worker + 392
+    frame #4: 0x0000000181b8dc58 libsystem_pthread.dylib`_pthread_start + 136
+  -- IDLE, libuv's generic threadpool (fs/dns/crypto work) -- nothing queued.
+
+  thread #9, name = 'libuv-worker'  -- identical to #8, IDLE.
+  thread #10, name = 'libuv-worker' -- identical to #8, IDLE.
+  thread #11, name = 'libuv-worker' -- identical to #8, IDLE.
+
+  thread #12
+    frame #0: 0x0000000181b4d50c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x0000000181b8e128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x0000000181aa3858 libc++.1.dylib`std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&) + 32
+    frame #3: 0x0000000135e1da98 rocksdb-js.node`rocksdb::ThreadPoolImpl::Impl::BGThread(unsigned long) + 164
+    frame #4: 0x0000000135e1de88 rocksdb-js.node`rocksdb::ThreadPoolImpl::Impl::BGThreadWrapper(void*) + 116
+    frame #5: 0x0000000135e1fbc4 rocksdb-js.node`void* std::__1::__thread_proxy[abi:ne190102]<...>(void*) + 52
+    frame #6: 0x0000000181b8dc58 libsystem_pthread.dylib`_pthread_start + 136
+  -- IDLE. RocksDB's own background compaction/flush thread pool -- nothing queued.
+
+  thread #13 -- identical to #12, IDLE (RocksDB BGThreadWrapper).
+  thread #14 -- identical to #12, IDLE (RocksDB BGThreadWrapper).
+  thread #15 -- identical to #12, IDLE (RocksDB BGThreadWrapper).
+  thread #16 -- identical to #12, IDLE (RocksDB BGThreadWrapper).
+  thread #17 -- identical to #12, IDLE (RocksDB BGThreadWrapper).
+  -- Six RocksDB background threads total, all idle on the same condvar wait.
+
+  thread #18
+    frame #0: 0x0000000181b4d50c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x0000000181b8e128 libsystem_pthread.dylib`_pthread_cond_wait + 980
+    frame #2: 0x0000000135ebac10 rocksdb-js.node`rocksdb::port::CondVar::TimedWait(unsigned long long) + 72
+    frame #3: 0x0000000135c9a528 rocksdb-js.node`rocksdb::InstrumentedCondVar::TimedWait(unsigned long long) + 212
+    frame #4: 0x0000000135b80fc8 rocksdb-js.node`rocksdb::Timer::Run() + 160
+    frame #5: 0x0000000135b814dc rocksdb-js.node`void* std::__1::__thread_proxy[abi:ne190102]<...>(void*) + 72
+    frame #6: 0x0000000181b8dc58 libsystem_pthread.dylib`_pthread_start + 136
+  -- RocksDB's periodic stats/maintenance timer thread. Timed wait -- confirmed still firing
+     normally via hdb/database/data/LOG entries well after the stall (periodic stats-persist
+     and "Running the periodic task to trigger compactions" continued logging normally).
+
+  thread #19, name = 'InspectorIo'
+    frame #0: 0x0000000181b4ffc4 libsystem_kernel.dylib`kevent + 8
+    frame #1: 0x0000000101e98eb4 node`uv__io_poll + 784
+    frame #2: 0x0000000101e8535c node`uv_run + 408
+    frame #3: 0x0000000101195da0 node`node::inspector::InspectorIo::ThreadMain() + 1480
+    frame #4: 0x0000000181b8dc58 libsystem_pthread.dylib`_pthread_start + 136
+  -- IDLE.
+
+  thread #20
+    frame #0: 0x0000000181b4b9f0 libsystem_kernel.dylib`__workq_kernreturn + 8
+  -- IDLE (macOS GCD-adjacent kernel worker queue thread, not Harper/Node specific).
+
+  thread #21, name = 'http'
+    frame #0: 0x0000000181b4ffc4 libsystem_kernel.dylib`kevent + 8
+    frame #1: 0x0000000101e98eb4 node`uv__io_poll + 784
+    frame #2: 0x0000000101e8535c node`uv_run + 408
+    frame #3: 0x0000000100f2db44 node`node::SpinEventLoopInternal(node::Environment*) + 248
+    frame #4: 0x000000010113bcec node`node::worker::Worker::Run() + 2304
+    frame #5: 0x0000000101140588 node`node::worker::Worker::StartThread(...)::$_0::__invoke(void*) + 80
+    frame #6: 0x0000000181b8dc58 libsystem_pthread.dylib`_pthread_start + 136
+  -- IDLE. *** This is Harper's dedicated HTTP-handling worker thread (matches the
+     "[http/1]" log prefix) -- the thread that should be holding/processing our pending
+     request. It has its OWN independent libuv event loop (separate from the main thread's),
+     and that loop is ALSO fully idle with nothing queued. ***
+
+(lldb) detach
+Process 91881 detached
+(lldb) quit
+
+SUMMARY: All 21 threads accounted for. Every one is either parked on an empty kevent-based
+event loop poll (nothing queued for uv_run to process) or blocked on a condition variable
+with nothing signaling it (RocksDB's background pool, V8's platform workers, libuv's generic
+threadpool). No thread is computing, no thread is blocked waiting ON another specific live
+thread's held resource, and no native thread pool has queued work of any kind. This includes
+the "http" worker thread itself, which is where the in-flight request's response would be
+generated. There is nothing anywhere in the process representing "in-progress work" for the
+stalled request.

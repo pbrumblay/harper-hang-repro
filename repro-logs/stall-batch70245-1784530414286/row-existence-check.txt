@@ -1,0 +1,9 @@
+Query: search_by_hash on 5 IDs spanning the stalled batch (row-70245000, row-70245001,
+row-70245500, row-70245998, row-70245999) -- all 5 returned successfully.
+
+Query: search_by_conditions {batch: 70245} -- 1000 rows returned (the full batch).
+
+Conclusion: the write for the "stuck" batch fully committed. All 1000 records exist in the
+table. The HTTP response for this operation never returned to the client, but the underlying
+RocksDB transaction committed completely and correctly. This rules out "the write never
+happens" / "the write is stuck mid-transaction" as the failure mode.
